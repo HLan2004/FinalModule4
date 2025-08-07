@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Create Transaction</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+  <h2 class="mb-4">Add New Transaction</h2>
+
+  <form th:action="@{/transactions/save}" th:object="${transaction}" method="post" class="bg-white p-4 rounded shadow">
+    <div class="mb-3">
+      <label class="form-label">Transaction ID</label>
+      <input th:field="*{transactionId}" class="form-control" placeholder="MGD-XXXX"/>
+      <div th:if="${#fields.hasErrors('transactionId')}" th:errors="*{transactionId}" class="text-danger small mt-1"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Customer</label>
+      <select th:field="*{customer.customerId}" class="form-select">
+        <option value="" disabled selected>Select customer</option>
+        <option th:each="c : ${customers}" th:value="${c.customerId}" th:text="${c.name}"></option>
+      </select>
+      <div th:if="${#fields.hasErrors('customer')}" th:errors="*{customer}" class="text-danger small mt-1"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Service Type</label>
+      <div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" th:field="*{serviceType}" value="Land" id="land"/>
+          <label class="form-check-label" for="land">Land</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" th:field="*{serviceType}" value="House And Land" id="houseAndLand"/>
+          <label class="form-check-label" for="houseAndLand">House and Land</label>
+        </div>
+      </div>
+      <div th:if="${#fields.hasErrors('serviceType')}" th:errors="*{serviceType}" class="text-danger small mt-1"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Transaction Date</label>
+      <input type="date" th:field="*{transactionDate}" class="form-control"/>
+      <div th:if="${#fields.hasErrors('transactionDate')}" th:errors="*{transactionDate}" class="text-danger small mt-1"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Price (VND/m²)</label>
+      <input type="number" th:field="*{price}" class="form-control" min="0"/>
+      <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="text-danger small mt-1"></div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Area (m²)</label>
+      <input type="number" th:field="*{area}" class="form-control" min="0"/>
+      <div th:if="${#fields.hasErrors('area')}" th:errors="*{area}" class="text-danger small mt-1"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a th:href="@{/transactions}" class="btn btn-secondary ms-2">Back</a>
+  </form>
+</div>
+</body>
+</html>
